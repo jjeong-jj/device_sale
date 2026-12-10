@@ -383,7 +383,58 @@ body.showalt .lane .alts{display:flex}
 .wp small{display:block;color:var(--sub);margin-top:3px;line-height:1.35}
 .wc .qa dd+dt{margin-top:12px}
 .wc .wh{font-size:var(--f4);font-weight:700;letter-spacing:.06em;color:var(--sub);margin-top:14px}
-.qa dt::before{content:"Q. ";color:var(--main)}</style>
+.qa dt::before{content:"Q. ";color:var(--main)}/*b15*/
+:root{--acc:#C8104A;--accL:#FCE9EF}
+.pick{border-radius:16px}.pick .pk,.pick .pkd>div{border-radius:12px}.pick .pks i{border-radius:50%}
+
+/* 기준 타입 선택 가이드 */
+.pick{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin-top:16px}
+.pick .pkh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px}
+.pick .pkh b{font-size:var(--f2);font-weight:800}.pick .pkh span{font-size:var(--f3);color:var(--sub)}.pick .pkh em{font-style:normal;color:var(--acc);font-weight:800}
+.pick .pkg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;padding:12px 0;border-top:1px solid var(--line)}
+.pick .pks{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px 10px;align-items:start}
+.pick .pks i{font-style:normal;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-size:var(--f4);font-weight:800}
+.pick .pks b{font-size:var(--f3);font-weight:800;line-height:26px}.pick .pks span{grid-column:2;font-size:var(--f3);color:var(--sub)}
+.pick .pk{all:unset;box-sizing:border-box;display:block;padding:12px 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:56px}
+.pick .pk b{display:block;font-size:var(--f3);font-weight:800}.pick .pk span{display:block;font-size:var(--f4);color:var(--sub);margin-top:2px}
+.pick .pk[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.pick .pk[aria-pressed=true] span{color:#ddd}
+.pick .pk:focus-visible{outline:2px solid var(--acc)}
+.pick .pkd{grid-column:2/4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.pick .pkd>div{padding:10px 14px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.pick .pkd>div b{font-size:var(--f3);font-weight:800}.pick .pkd>div span{font-size:var(--f2);font-weight:800;line-height:1}.pick .pkd>div small{font-size:var(--f4);font-weight:700;margin-left:2px}
+.pick .pkd>div.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.pick .pkd>div.on span{color:var(--acc)}
+.pick .pkd p{grid-column:1/-1;margin:0;font-size:var(--f3);color:var(--sub)}.pick .pkd p b{color:var(--ink)}
+.pick .pkg:last-child .pks{grid-column:1/-1}
+@media(max-width:860px){.pick .pkg{grid-template-columns:1fr}.pick .pkd{grid-column:1}}
+
+/* ③ 단순화 */
+.story .big{display:none}.story{grid-template-columns:1fr}
+.det .dclose{all:unset;box-sizing:border-box;float:right;cursor:pointer;font-size:var(--f3);font-weight:800;padding:6px 12px;border:1px solid var(--ink);min-height:40px;display:inline-flex;align-items:center}
+.det .dclose:focus-visible{outline:2px solid var(--acc)}
+.full .fh{display:none}
+.full .fbody{display:none}.full[data-open="1"] .fbody{display:block}
+.full .fbody{padding-top:16px}
+.full.clip .fbody{max-height:none;overflow:visible}.full.clip .fbody::after{display:none}
+.full .more{margin:0}
+.full .more button{flex-direction:column;align-items:center;gap:2px;padding:14px 28px}
+.full .more button small{font-weight:500;color:var(--sub)}.full .more button:hover small{color:#ddd}
+.full[data-open="1"] .more{margin-top:12px}
+
+/* ④ 간결화 */
+.wz{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.wc h4{font-size:var(--f2);margin:4px 0 10px;line-height:1.3}
+.wc .qa dt{font-size:var(--f3)}.wc .qa dd{font-size:var(--f3)}
+.wc .qa dt.why{display:none}.wc .qa dd.why{display:none}
+.wc .wh{margin-top:14px}
+.wps{flex-direction:row;flex-wrap:wrap;gap:8px}
+.wp{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:6px 10px 6px 6px;min-height:52px;flex:1 1 180px}
+.wp .ph{width:40px;height:40px}
+.wp small{display:none}
+.wp b{font-size:var(--f3)}
+/*b15b*/
+.wz{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.wz{grid-template-columns:1fr}}
+.wps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wp{flex:none}
+</style>
 </head>
 <body>
 <div class="band">
@@ -392,6 +443,7 @@ body.showalt .lane .alts{display:flex}
     <label class="tog" id="togl"><input type="checkbox" id="staff"> 직원 정보</label>
   </div>
   <div class="tabs" role="tablist"><button class="tab" role="tab" data-m="ct">윤곽 타입</button><button class="tab" role="tab" data-m="skin">피부 타입</button></div>
+  <div class="pick" id="pick"></div>
 
   <section class="sec s1"><h2><span class="no">1</span><span id="h1t">AI 멀티스캔 피부 타입</span></h2><p class="sd" id="h1s" hidden></p>
   <div class="top">
@@ -409,13 +461,13 @@ body.showalt .lane .alts{display:flex}
   <div class="must" id="must"></div>
   <div class="goal" id="goal"></div>
   <div class="card det" id="det"></div>
-  <div class="full clip" id="full"><div class="fh"><span>전체 루틴 <small>· ★ 3가지로 시작해도 충분해요. 여유가 생기면 하나씩 더하는 아침·저녁 단계예요</small></span></div>
+  <div class="full" id="full" data-open="0"><div class="fh"><span>전체 루틴 <small>· ★ 3가지로 시작해도 충분해요. 여유가 생기면 하나씩 더하는 아침·저녁 단계예요</small></span></div>
   <div class="fbody">
   <div class="szb" id="szb"></div>
   <div class="lanes" id="lanes"></div>
   <h3 id="exh">주간 · 수시 케어</h3><div class="row" id="extra"></div>
   <label class="tog staff" style="margin-top:12px"><input type="checkbox" id="showalt"> 바꿔 쓸 수 있는 제품(더마리젠·DMTS·리쥬베나) 보기</label>
-  </div><div class="more"><button id="moreBtn" aria-expanded="false">전체 루틴 더 보기 <span class="ar">⌄</span></button></div></div></section>
+  </div><div class="more"><button id="moreBtn" aria-expanded="false">더 다양한 홈케어 라인 보기<small>고객이 원하실 때 · 아침·저녁 전체 루틴과 주간 케어</small><span class="ar">⌄</span></button></div></div></section>
 
   <section class="sec s4"><h2><span class="no">4</span>더 나빠졌을 때</h2>
   <div class="wz" id="worse"></div>
@@ -2748,7 +2800,7 @@ const won=n=>n?n.toLocaleString("ko-KR")+"원":"";
 let M="ct",cur=CFG.ct.def,sel=null,care=null;const last={skin:CFG.skin.def,ct:CFG.ct.def};
 try{let h=location.hash.slice(1).toUpperCase();if(h.endsWith(".C"))h=h.slice(0,-2);if(D.T[h]){cur=h}else if(D.CT[h]){M="ct";cur=h}}catch(e){}
 const C=()=>CFG[M];
-const SHARE_BASE="https://claude.ai/artifact/DG6yaztgBZ5sQCNA8gWrjx";
+const SHARE_BASE="https://cclime-homecare-guide.vercel.app/";
 let SZ="basic",TM="all",NW=4,CUST=false;const MEMO={};
 const ST={buy:"구매",sample:"샘플",hold:"보류"};
 function toast(s){const e=document.getElementById("toast");e.textContent=s;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1600)}
@@ -2822,7 +2874,7 @@ function summary(p,sum){const t=p.t;
  <div class="chips">${t.l.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div><div style="font-size:var(--f2)">${esc(t.d)}</div>
  <div class="lbl">관리 방향</div><div style="color:var(--sub);font-size:var(--f3)">${esc(t.m)}</div>`;
  return facts}
-let FL=0;
+let FL=0,DET=false;
 function face(){const fp=document.getElementById("facep");if(M!=="ct"){fp.hidden=true;fp.innerHTML="";return}fp.hidden=false;const v=D.CV[cur];
  const how={1:"청록 세로 막대 = 중안부(눈썹~코 아래), 흰 막대 = 하안부(코 아래~턱 끝)",2:"주황 막대가 넓은 쪽 · 점선은 얼굴 가운데",3:"흰 선 = 눈 선·턱 선, 노란 점선 = 수평 기준 · 두 선이 어느 쪽으로 기우는지 비교",4:"옆모습에서 앞광대·턱선이 나온 정도"};
  fp.innerHTML=`<div class="bar" style="margin-bottom:4px"><h3 style="margin:0">${cur} 얼굴에서 보기</h3><span style="font-size:var(--f3);color:var(--sub)">${esc(v.mark)}</span></div><div class="fp"><figure class="fv f${FL}"><img src="img/face/${cur}.jpg" alt="${cur} 예시 얼굴(AI) 정면"><svg viewBox="0 0 1122 1402" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${v.svg}</svg><figcaption>정면 · AI 예시 · 실제 인물 아님</figcaption></figure><figure class="sv${FL&&FL!==4?" dim":""}"><img src="img/face/${cur}_side.jpg" alt="${cur} 예시 얼굴(AI) 옆모습"><figcaption>④ 옆모습 · 입체감</figcaption></figure><div class="lg">${[...cur].map((ch,i)=>{const L=D.LET[ch];return `<button class="lgi" data-f="${i+1}" aria-pressed="${FL===i+1}"><span class="k">${ch}</span><span><b>${esc(L[0])}</b>${esc(L[1])}<i>${how[i+1]}</i></span></button>`}).join("")}<p class="foot" style="margin:0">항목을 누르면 얼굴에서 그 부분만 강조돼요. 다시 누르면 전체 보기.</p></div></div>`;
@@ -2833,8 +2885,8 @@ function render(){
  grid();const p=plan(cur),t=p.t;
  const all=[...new Set([...p.am,...p.pm])],sum=all.reduce((a,c)=>a+(D.P[c].pr||0),0);
  const MU=must(cur);STAR=MU.map(x=>x[0]);const msum=STAR.reduce((a,c)=>a+(D.P[c].pr||0),0);
- document.getElementById("must").innerHTML=`<div class="mh"><h3><small>${(C().care.find(x=>x.id===care)||{}).n?esc((C().care.find(x=>x.id===care)||{}).n)+" 후, 집에서 이어 가는":cur+" 타입이 집에서 이어 가는"}</small><span class="sr">★</span> 꼭 필요한 ${MU.length}가지</h3><span class="staff"><span class="price" style="font-size:var(--f3);color:var(--sub)">★ 제품 합계 ${won(msum)} · 전체 루틴 ${won(sum)}</span></span></div><p class="ms">이 ${MU.length}가지면 관리가 집에서도 이어져요. 나머지는 전체 루틴에서 나중에 더해도 돼요.</p><div class="mg">${MU.map(([c,r],i)=>`<button class="mc" data-c="${c}">${ph(c)}<span><span class="no2">★ ${i+1} · ${lab(c)}</span><b>${nm(c)}${(()=>{const cc=C().care.find(x=>x.id===care);return cc&&cc.use.some(u=>u.includes(D.P[c].n))?'<span class="used">관리에서 사용</span>':""})()}</b><span class="efs">${efp(c)}</span><span class="role">${esc(r)}</span></span></button>`).join("")}</div>`;story(MU,t);
- document.getElementById("sum").innerHTML=summary(p,sum);face();ratio();
+ document.getElementById("must").innerHTML=`<div class="mh"><h3><small>${(C().care.find(x=>x.id===care)||{}).n?esc((C().care.find(x=>x.id===care)||{}).n)+" 후, 집에서 이어 가는":cur+" 타입이 집에서 이어 가는"}</small><span class="sr">★</span> ${TOTAL}가지 중 꼭 필요한 ${MU.length}가지</h3><span class="staff"><span class="price" style="font-size:var(--f3);color:var(--sub)">★ 제품 합계 ${won(msum)} · 전체 루틴 ${won(sum)}</span></span></div><p class="ms">이 ${MU.length}가지로 관리받은 상태를 매일 이어 가요. 제품을 누르면 자세히 볼 수 있어요.</p><div class="mg">${MU.map(([c,r],i)=>`<button class="mc" data-c="${c}">${ph(c)}<span><span class="no2">★ ${i+1} · ${lab(c)}</span><b>${nm(c)}${(()=>{const cc=C().care.find(x=>x.id===care);return cc&&cc.use.some(u=>u.includes(D.P[c].n))?'<span class="used">관리에서 사용</span>':""})()}</b><span class="efs">${efp(c)}</span><span class="role">${esc(r)}</span></span></button>`).join("")}</div>`;story(MU,t);
+ document.getElementById("sum").innerHTML=summary(p,sum);face();ratio();pickGuide();
  careRender(p);
  let amNote,pmNote;
  if(M==="ct"){amNote="세안은 피부 타입 탭의 아침 세안제로 · 선블록 에센스는 아침 마지막 단계";
@@ -2859,12 +2911,24 @@ function render(){
  document.getElementById("extra").innerHTML=exShow.length?exShow.map(([c,txt])=>`<button class="mini" data-c="${c}">${ph(c)}<span>${STAR.includes(c)?'<span class="star">★ 꼭</span>':""}<b>${nm(c)}</b><span class="efs">${efp(c)}</span><small>${esc(txt)}</small></span></button>`).join(""):`<p class="foot" style="margin:0">★ 단계에서는 주간 케어 없이 매일 루틴부터 시작해요.</p>`;
  const ROUT=SZ==="star"?setS:SZ==="basic"?setB:setF;
  const W=C().worse,letters=M==="ct"?[...cur]:t.l.map(x=>x[0]);
- document.getElementById("worse").innerHTML=letters.map((g,i)=>{const w=W[g];return `<div class="wc"><div class="k">${esc(t.l[i])}</div><h4>${esc(w.t)}</h4><dl class="qa"><dt>이런 신호가 보이나요?</dt><dd>${esc(w.s)}</dd><dt>왜 그럴까요?</dt><dd>${esc(w.y||"")}</dd><dt>집에서는 어떻게 하나요?</dt><dd>${esc(w.h)}</dd></dl><div class="wh">이럴 때 더하는 제품</div><div class="wps">${w.c.map(c=>`<button class="wp" data-c="${c}">${ph(c)}<span><b>${nm(c)}</b><span class="efs">${efp(c)}</span><small>${esc(D.P[c].o)}</small></span></button>`).join("")}</div></div>`}).join("");
+ document.getElementById("worse").innerHTML=letters.map((g,i)=>{const w=W[g];return `<div class="wc"><div class="k">${esc(t.l[i])}</div><h4>${esc(w.t)}</h4><dl class="qa"><dt>이런 신호가 보이나요?</dt><dd>${esc(w.s)}</dd><dt>집에서는 어떻게 하나요?</dt><dd>${esc(w.h)}</dd></dl><div class="wh">이럴 때 더하는 제품</div><div class="wps">${w.c.map(c=>`<button class="wp" data-c="${c}">${ph(c)}<span><b>${nm(c)}</b><span class="efs">${efp(c)}</span></span></button>`).join("")}</div></div>`}).join("");
  document.getElementById("warn").innerHTML=M==="ct"?`<b>직원 확인</b><br>${esc(t.ref)}<br>프로스핀: 심박조율기·체내 금속 임플란트·최근 피부과 시술 고객 사용 금지 · 눈 주위·갑상선·목젖 사용 금지 · 임산부·수유부는 전문의 상담 후`:`<b>직원 확인</b><br>${esc(t.warn||"특이 주의 없음")}${(p.P||p.L)?"<br>리쥬베나(레티날) 제품은 밤에만 · 다음 날 낮 선블록 필수 · 민감하면 팔 안쪽 테스트 후":""}`;
  finish(p,t,MU,ROUT,setF);
- if(!sel)sel=STAR[0];detail();
- document.querySelectorAll("[data-c]").forEach(b=>{const go=e=>{e.stopPropagation();sel=b.dataset.c;detail();document.getElementById("det").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})};b.onclick=go;b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}}})}
+ if(!sel)sel=STAR[0];detail();document.getElementById("det").hidden=!DET;
+ document.querySelectorAll("[data-c]").forEach(b=>{const go=e=>{e.stopPropagation();sel=b.dataset.c;DET=true;document.getElementById("det").hidden=false;detail();document.getElementById("det").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"})};b.onclick=go;b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}}})}
 
+
+/* 기준 타입 선택 가이드 */
+const CONCERN={ct:["붓기 · 라인","좌우 비대칭","턱선 · 처짐","광대 · 입체감"],skin:["건조 · 당김","번들거림 · 트러블","붉어짐 · 민감","잡티 · 톤","탄력 저하"]};
+function devOf(m){const v=(RV[m]&&RV[m].v)||(()=>{const M0=M;M=m;const r=exVals(last[m]||CFG[m].def);M=M0;return r})();return Math.max(...v.map(x=>Math.abs(x-50)))}
+function pickGuide(){const el=document.getElementById("pick");if(!el)return;
+ const dc=devOf("ct"),ds=devOf("skin"),real=!!(RV.ct&&RV.ct.real)||!!(RV.skin&&RV.skin.real);const lead=dc>=ds?"ct":"skin";
+ const btn=m=>`<button class="pk" data-pm="${m}" aria-pressed="${M===m}"><b>${m==="ct"?"윤곽":"피부"} 타입 기준</b><span>${CONCERN[m].join(" · ")}</span></button>`;
+ el.innerHTML=`<div class="pkh"><b>어떤 타입을 기준으로 볼까요?</b><span>윤곽·피부 두 결과 중 <em>오늘의 기준 하나</em>를 정하고, 다른 하나는 보조로 봐요.</span></div>
+ <div class="pkg"><div class="pks"><i>1</i><b>고객이 오늘 말한 고민</b><span>고민이 들어가는 쪽이 기준이에요</span></div>${btn("ct")}${btn("skin")}</div>
+ <div class="pkg"><div class="pks"><i>2</i><b>고민이 없거나 둘 다라면</b><span>50%에서 더 많이 벗어난 타입이 기준</span></div><div class="pkd"><div class="${lead==="ct"?"on":""}"><b>윤곽</b><span>${Math.round(dc)}<small>%p</small></span></div><div class="${lead==="skin"?"on":""}"><b>피부</b><span>${Math.round(ds)}<small>%p</small></span></div><p>${real?"측정값 기준":"예시 수치 기준"} · <b>${lead==="ct"?"윤곽":"피부"} 타입</b>이 더 뚜렷해요</p></div></div>
+ <div class="pkg"><div class="pks"><i>3</i><b>정한 뒤에는</b><span>매장 관리는 기준 타입으로 · 홈케어 ★는 두 타입을 합쳐 안내(겹치면 하나로)</span></div></div>`;
+ el.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{const m=b.dataset.pm;if(m===M)return;last[M]=cur;M=m;cur=last[M];sel=null;care=null;setHash();render()})}
 
 const AX={skin:[["X","건성","O","지성","유수분"],["S","민감","B","평형","민감도"],["P","색소","N","균일","피부 톤"],["L","이완","F","탄력","탄력도"]],
  ct:[["E","긴 중안부","C","짧은 중안부","① 중안부 길이"],["L","왼쪽 넓음","R","오른쪽 넓음","② 좌우 넓이"],["S","같은 쪽","T","반대 방향","③ 기울어짐"],["P","돌출형","H","꺼짐형","④ 입체감"]]};
@@ -2956,8 +3020,8 @@ function goalCards(t){
   const REL={skin:{X:["LP12","LP15","LP20","LP24","CL03"],O:["LP22","LP24","LP06","LP12","LP26"],S:["LP18","LP20","LP12"],P:["LP37"],L:["CL03","CL06","CL07","CL05"],B:[],N:["LP37"],F:["CL03"]},ct:{E:["CL06","CL03","CL07","CL05"],C:["CL06","CL03","CL07","CL05"],L:["CL06","CL03","CL07","CL05"],R:["CL06","CL03","CL07","CL05"],S:[],T:[],P:["CL06","CL03","CL04","CL07","CL05"],H:["CL06","CL03","CL02","CL07","CL05"]}};const rel=(REL[M][l]||[]);const PL=plan(cur),INR=new Set([...PL.am,...PL.pm,...extras(cur,t).map(x=>x[0]),"CL06","CL07","CL05"]);const pb=[...STAR.filter(c=>rel.includes(c)),...rel.filter(c=>!STAR.includes(c)&&D.P[c]&&INR.has(c))].map(c=>`<button class="pbtn" data-c="${c}">${has(c)?`<img src="img/${c}.jpg" alt="">`:""}${STAR.includes(c)?"★ ":""}${nm(c)}${c==="CL05"?" <small>프로스핀용</small>":""}</button>`).join(" ");
   return `<div class="gc"><div class="lt"><b>${l}</b><span>${esc(a[4])}</span></div>
   <div class="blk b1"><div class="bl"><i>1</i>지금 상태</div><p class="hd">${esc(NOW[M][l])}</p>${mtr}</div>
-  <div class="blk b2"><div class="bl"><i>2</i>${NW}주 뒤 목표</div><p class="hd">${esc(GOAL[M][l])}</p><div class="scene"><b>그날의 장면</b>${esc(SCENE[M][l][0])}<div class="life">${esc(SCENE[M][l][1])}</div></div></div>
-  <div class="blk b3"><div class="bl"><i>3</i>목표까지 이렇게</div><ul>${steps.map(([k,h,d],j)=>`<li><i>${j+1}</i><span><b><small style="display:inline;color:#aaa">${esc(k)} · </small>${esc(h)}</b><small>${esc(d||"")}</small></span></li>`).join("")}</ul>${l==="S"&&M==="ct"||l==="T"&&M==="ct"?"":`<div>${pb}</div>`}</div></div>`}).join("");
+  <div class="blk b2"><div class="bl"><i>2</i>${NW}주 뒤 목표</div><p class="hd">${esc(GOAL[M][l])}</p><div class="scene"><b>그날의 장면</b>${SCENE[M][l][0]===GOAL[M][l]?esc(SCENE[M][l][1]):esc(SCENE[M][l][0])+`<div class="life">${esc(SCENE[M][l][1])}</div>`}</div></div>
+  <div class="blk b3"><div class="bl"><i>3</i>목표까지 이렇게</div><ul>${steps.map(([k,h,d],j)=>`<li><i>${j+1}</i><span><b><small style="display:inline;color:#aaa">${esc(k)} · </small>${esc(h)}</b><small>${esc(d||"")}</small></span></li>`).join("")}</ul></div></div>`}).join("");
  const tl=`<div class="tl"><div class="on"><b>1주</b><span>피부가 제품에 익숙해지는 시간</span><small>관리 직후 상태를 홈케어로 붙잡아 둬요</small></div><div class="on"><b>2주</b><span>'그날 느낌'이 달라지기 시작</span><small>${M==="ct"?"끌링 3분이 습관이 되고, 아침 붓기가 가벼워져요":"당김·번들거림·붉어짐 같은 하루의 느낌이 줄어요"}</small></div><div class="on"><b>${NW}주</b><span>다시 측정 · 수치로 확인</span><small>같은 조건에서 재측정해 비율이 얼마나 움직였는지 같이 봐요</small></div></div>`;
  document.getElementById("goal").innerHTML=`<div class="gcards" style="grid-column:1/-1">${cards}</div><div style="grid-column:1/-1">${tl}</div><div class="fn">효과를 약속하는 게 아니라, 관리와 홈케어를 함께 이어 갔을 때 가 보려는 방향이에요. 다음 측정에서 실제 값으로 같이 확인해요.</div>`;
 }
@@ -2990,10 +3054,10 @@ function finish(p,t,MU,ROUT,ALL){
  document.getElementById("cpRec").onclick=()=>copy(rec());
 }
 function detail(){const c=sel,p=D.P[c];if(!p)return;const fn=p.f&&!/해당없음|확인 필요/.test(p.f);const who=p.who&&!/표기 없음/.test(p.who);
- document.getElementById("det").innerHTML=`<div class="head">${ph(c)}<div><div class="st" style="color:var(--sub)">${lab(c)} · 추천 이유</div><div style="font-size:var(--f2);font-weight:600;line-height:1.25">${nm(c)}</div><span class="efs">${efp(c)}</span><div style="color:var(--sub)">${esc(p.o)}</div></div></div>
- <dl><dt>추천 이유</dt><dd>${esc(why(c))}</dd><dt>핵심 성분·특징</dt><dd>${p.i.map(esc).join("<br>")}</dd>${fn?`<dt>기능성</dt><dd>${esc(p.f)}</dd>`:""}${who?`<dt>이런 피부에</dt><dd>${esc(p.who)}</dd>`:""}${p.use?`<dt>사용법</dt><dd>${esc(p.use)}</dd>`:""}${p.tip?`<dt>팁 · 주의</dt><dd>${esc(p.tip)}</dd>`:""}<span class="staff"><dt>소비자가</dt><dd class="price">${won(p.pr)}</dd></span></dl>`}
+ document.getElementById("det").innerHTML=`<button class="dclose" id="dclose">닫기 ✕</button><div class="head">${ph(c)}<div><div class="st" style="color:var(--sub)">${lab(c)} · 추천 이유</div><div style="font-size:var(--f2);font-weight:600;line-height:1.25">${nm(c)}</div><span class="efs">${efp(c)}</span><div style="color:var(--sub)">${esc(p.o)}</div></div></div>
+ <dl><dt>추천 이유</dt><dd>${esc(why(c))}</dd><dt>핵심 성분·특징</dt><dd>${p.i.map(esc).join("<br>")}</dd>${fn?`<dt>기능성</dt><dd>${esc(p.f)}</dd>`:""}${who?`<dt>이런 피부에</dt><dd>${esc(p.who)}</dd>`:""}${p.use?`<dt>사용법</dt><dd>${esc(p.use)}</dd>`:""}${p.tip?`<dt>팁 · 주의</dt><dd>${esc(p.tip)}</dd>`:""}<span class="staff"><dt>소비자가</dt><dd class="price">${won(p.pr)}</dd></span></dl>`;const dc=document.getElementById("dclose");if(dc)dc.onclick=()=>{DET=false;document.getElementById("det").hidden=true}}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{if(b.dataset.m===M)return;last[M]=cur;M=b.dataset.m;cur=last[M];sel=null;care=null;setHash();render()});
-document.getElementById("moreBtn").onclick=()=>{const f=document.getElementById("full"),o=f.classList.toggle("clip");document.getElementById("moreBtn").setAttribute("aria-expanded",String(!o));document.getElementById("moreBtn").innerHTML=o?'전체 루틴 더 보기 <span class="ar">⌄</span>':'접기 <span class="ar">⌃</span>'};
+document.getElementById("moreBtn").onclick=()=>{const f=document.getElementById("full"),o=f.dataset.open==="1";f.dataset.open=o?"0":"1";const b=document.getElementById("moreBtn");b.setAttribute("aria-expanded",String(!o));b.innerHTML=o?'더 다양한 홈케어 라인 보기<small>고객이 원하실 때 · 아침·저녁 전체 루틴과 주간 케어</small><span class="ar">⌄</span>':'홈케어 라인 접기 <span class="ar">⌃</span>'};
 document.getElementById("showalt").onchange=e=>document.body.classList.toggle("showalt",e.target.checked);
 document.getElementById("staff").onchange=e=>document.body.classList.toggle("cust",!e.target.checked);
 function applyCust(){document.body.classList.toggle("cust",CUST||!document.getElementById("staff").checked);document.getElementById("togl").style.display=CUST?"none":""}
